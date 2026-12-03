@@ -35,4 +35,4 @@ Files under `record/`, `methods/`, `scripts/`, and `forensics/` describe observe
 
 ## Citation of author operations
 
-If a reviewer, researcher, journalist, or court requires disclosure of the author's own on-chain activity, that activity is disclosed in Kingmakers Section 10 and itemized in the address firewall in `methods/author_firewall.py`. Author operations are never cited as corroboration of any third-party finding in `record/`.
+If a reviewer, researcher, journalist, or court requires disclosure of the author's own on-chain activity, that activity is disclosed in Kingmakers Section 11 (Section 10 in v1) and itemized in the address firewall in `methods/author_firewall.py`. Author operations are never cited as corroboration of any third-party finding in `record/`.

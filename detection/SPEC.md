@@ -2,7 +2,7 @@
 
 ## 1. Purpose, Scope, and Epistemic Boundary
 
-This specification formalizes the five observable market-structure indicators documented in `forensics/record/40-onchain-xgasdev.md` and `forensics/record/90-high-fee-lp-screen.md` into a deterministic, open-source rule pack (`detection/rules.json`) and reference Python implementation (`detection/detector.py`).
+This specification formalizes the five observable market-structure indicators documented in `record/40-onchain-xgasdev.md` and `record/90-high-fee-lp-screen.md` into a deterministic, open-source rule pack (`detection/rules.json`) and reference Python implementation (`detection/detector.py`).
 
 Hard epistemic boundaries:
 
@@ -47,7 +47,7 @@ Detects concentration of permissionless zero-hook side pools at static fee tiers
   - Requires `total_side_pools >= 5`.
   - Fires (`hit = true`) if EITHER:
     1. **Bulk extreme-fee clause:** `share_pools_fee_70_to_99 >= 0.50`, where extreme fees are static fees in `[700,000, 1,000,000)` pips (70% to below 100%, matching the 884-pool screen in `forensics/results/high-fee-pool-screen-24h.csv`), OR
-    2. **Mixed elevated plus extreme clause:** `count_pools_fee_70_to_99 >= 5` AND `share_pools_fee_gt_1pct >= 0.50` (capturing the mixed structure empirically observed in `forensics/xgas_pools_classified.json`, where across 58 non-Pons side pools out of 59 total pools, 7 of 58, or 12.07%, sit in `[70%, 98%]` and 55 of 58, or 94.83%, exceed 1% static fee, with 41 of 58 at or above 5%).
+    2. **Mixed elevated plus extreme clause:** `count_pools_fee_70_to_99 >= 5` AND `share_pools_fee_gt_1pct >= 0.50` (capturing the mixed structure empirically observed in `data/xgas_pools_classified.json`, where across 58 non-Pons side pools out of 59 total pools, 7 of 58, or 12.07%, sit in `[70%, 98%]` and 55 of 58, or 94.83%, exceed 1% static fee, with 41 of 58 at or above 5%).
 - **`snapshot` rule:** `UNAVAILABLE` (`hit = null`). Solana `pumpfun_shape_scores.json` does not record static pool fee tiers.
 
 ### I3: Zero-Liquidity Quoted Price Ladder (`zero_liq_ladder`)
@@ -56,7 +56,7 @@ Detects permissionless pool proliferation with zero deposited liquidity combined
 
 - **`launchpad_new` rule:**
   - Requires pool liquidity values AND quoted-price telemetry (`ladder_spread` or at least two zero-liquidity pool quoted prices / `sqrt_price_x96` values).
-  - If liquidity is present without quoted-price telemetry (for example, `forensics/xgas_pools_classified.json` records `l == 0` on 43 of 59 pools, or 72.88%, but omits per-pool `sqrtPriceX96`), the detector emits `hit = null` with `status = "PARTIAL_NO_PRICE_LADDER"` and reports observed `zero_liq_pools` and `zero_liq_share` without fabricating a ladder ratio.
+  - If liquidity is present without quoted-price telemetry (for example, `data/xgas_pools_classified.json` records `l == 0` on 43 of 59 pools, or 72.88%, but omits per-pool `sqrtPriceX96`), the detector emits `hit = null` with `status = "PARTIAL_NO_PRICE_LADDER"` and reports observed `zero_liq_pools` and `zero_liq_share` without fabricating a ladder ratio.
   - When price telemetry is present, fires (`hit = true`) if `zero_liq_pools >= 5` AND `zero_liq_share >= 0.50` AND `ladder_spread >= 3.0`.
 - **`snapshot` rule:**
   - Fires (`hit = true`) if `zero_liq_pools >= 5` AND `ladder_spread >= 3.0`.
@@ -75,7 +75,7 @@ Detects same-sender `ModifyLiquidity` add (`liquidity_delta > 0`) and remove (`l
 
 ### I5: Machine-Constant Side Payment Per Fill (`side_pay`)
 
-Detects recurring near-constant quote transfers associated with fills (such as the `19.92 USDG` per fill documented in `forensics/record/40-onchain-xgasdev.md`).
+Detects recurring near-constant quote transfers associated with fills (such as the `19.92 USDG` per fill documented in `record/40-onchain-xgasdev.md`).
 
 - **`launchpad_new` rule:**
   - Requires `fills` list (`quote_amount` > 0, optional `wallet`).
@@ -111,13 +111,13 @@ Detects recurring near-constant quote transfers associated with fills (such as t
 
 Verified by running `detection/detector.py` and `tests/test_detector_fp.py` directly against the archived files in `staccDOTsol/the-book`:
 
-1. **Solana `forensics/pumpfun_shape_scores.json` (`snapshot` profile, n = 201):**
+1. **Solana `data/pumpfun_shape_scores.json` (`snapshot` profile, n = 201):**
    - `CLEAR`: 194 of 201 (96.52%), including `PUMP` (score 0), `WSOS` (score 0), `WADDLESLIV` (score 0), `arc` (score 0), all 59 strict twin-template tokens (100% `CLEAR`), and all 11 majors with `mcap >= 50M` (100% `CLEAR`).
    - `WARN`: 7 of 201 (3.48%): `e/acc`, `Verse`, `COLLECT`, `nub`, `baton`, `MICHI`, and `RKC` (all 7 fire `I1` and `I3`; `I2`, `I4`, `I5` remain `UNAVAILABLE`).
    - `ALERT` and `CRITICAL`: 0 of 201 (0.00%).
-2. **Robinhood Chain 4663 `forensics/xgas_pools_classified.json` (`launchpad_new` pool-only adapter, 59 total pools = 1 Pons hook pool + 58 non-Pons side pools):**
+2. **Robinhood Chain 4663 `data/xgas_pools_classified.json` (`launchpad_new` pool-only adapter, 59 total pools = 1 Pons hook pool + 58 non-Pons side pools):**
    - Fires `I1 = True` (12 non-Pons side pools within 60m of `04:59:16Z`, 13 including the Pons pool; max 10m burst = 11) and `I2 = True` (7 of 58 side pools in `[70%, 98%]`, 55 of 58 side pools > 1% static fee) -> score `2` (`WARN`), with `I3` explicitly reported as `PARTIAL_NO_PRICE_LADDER` (43 of 59 pools, 72.88%, have `l == 0`, no `sqrtPriceX96` field in file) and `I4`/`I5` reported `UNAVAILABLE`.
-   - When augmented with the transaction-level observables documented in `forensics/record/40-onchain-xgasdev.md` (17x quoted ladder spread, >= 3 JIT `ModifyLiquidity` pairs within 2 blocks, and recurring `19.92 USDG` side payments), the full `launchpad_new` profile reaches `5/5` (`CRITICAL`).
+   - When augmented with the transaction-level observables documented in `record/40-onchain-xgasdev.md` (17x quoted ladder spread, >= 3 JIT `ModifyLiquidity` pairs within 2 blocks, and recurring `19.92 USDG` side payments), the full `launchpad_new` profile reaches `5/5` (`CRITICAL`).
 3. **Robinhood Chain 4663 `forensics/results/high-fee-pool-screen-24h.csv` (`launchpad_new` pool-only adapter, 884 pools across 502 tokens):**
    - Multi-pool high-fee burst tokens (such as `0xafdc93ae51e4d9640534f4e44789561c182cdab9` with 25 pools, 8 within 60m, 100% fee >= 70%, and `0x316fa3ab9a8fd8d7567a823dedecf28d9fee2894` with 13 pools, 12 within 60m, max 10m burst = 5, 100% fee >= 70%) fire `I1 = True` and `I2 = True` (`WARN`).
    - All 470 tokens with fewer than 5 high-fee pools (including all 341 single-pool tokens) remain `CLEAR`.
