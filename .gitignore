@@ -1,9 +1,26 @@
-forensics/book/wallets/
+# Build, virtual environments, and local caches
 node_modules/
 __pycache__/
 *.pyc
-forensics/cranker_activity.json
-forensics/cranker_activity.json.lock
 .local/
 .venv/
 .cache/
+.pytest_cache/
+
+# Operator and execution archives prohibited from the cold record
+ops-archive/
+launch_cursor/
+forensics/launch_cursor/
+forensics/book/
+forensics/therig-src/
+flybook/
+DEMO.md
+REVELATIONS.md
+JESTER4.md
+SESSION_STATE.md
+jester2-loop.sh
+Desk.sol
+Orchestrator.sol
+TestBench.sol
+forensics/cranker_activity.json
+forensics/cranker_activity.json.lock

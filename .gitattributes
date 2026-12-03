@@ -1,0 +1,5 @@
+record/** linguist-documentation
+data/*.json linguist-language=JSON
+methods/*.py linguist-language=Python
+scripts/*.py linguist-language=Python
+exhibits/*.png binary

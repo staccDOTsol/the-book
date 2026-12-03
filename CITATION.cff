@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this cold forensic record, cite the Kingmakers paper and the repository commit."
+title: "The Book: Cold Forensic Record of Launchpad Bot Structure and Kingmakers Companion Archive"
+authors:
+  - family-names: Dunn
+    given-names: Jarett
+    affiliation: Independent researcher
+doi: 10.5281/zenodo.24758966
+version: 2.0.0
+date-released: "2026-10-15"
+license: CC-BY-4.0
+repository-code: "https://github.com/staccDOTsol/the-book"
+abstract: "Cold, third-party, re-derivable forensic record of launchpad liquidity structure on Robinhood Chain 4663, a separate descriptive Solana pump.fun pool-shape dataset, and a public docket summary of Aguilar v. Baton Corporation Ltd."
+keywords:
+  - bonding curves
+  - launchpads
+  - liquidity provision
+  - automated market makers
+  - market structure
+  - forensic replication
+  - Robinhood Chain
+  - Pons

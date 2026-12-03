@@ -1,42 +1,84 @@
-# The Book — forensic record of launchpad bot structure
+# The Book: cold forensic record and Kingmakers companion archive
 
-An evidentiary record of how newly launched tokens are worked by an industrialized bot operation, built from public on-chain data. Every claim below links to a file with addresses, transactions or data that a third party can re-derive from public RPC.
+Public, third-party, re-derivable record of launchpad bot structure on Robinhood Chain (chain 4663), the companion verification package for the Kingmakers paper (DOI `10.5281/zenodo.24758966`), and a public docket summary of *Aguilar v. Baton Corporation Ltd.*
 
-**Start here:** [`forensics/record/00-index.md`](forensics/record/00-index.md). Each file in the record is written to be read cold.
+**Start here:** [`record/00-index.md`](record/00-index.md)  
+**Boundary:** [`BOUNDARY.md`](BOUNDARY.md)  
+**Scope:** [`SCOPE.md`](SCOPE.md)
 
-## Findings
+Analytical read, not legal advice. This repository is not an operating manual, not a build guide, and not a court filing. It does not contain the author's live keepers, walkers, deployment contracts, or launches.
 
-**XGAS.DEV launch, Robinhood Chain (4663), 2026-09-26** — [`40-onchain-xgasdev.md`](forensics/record/40-onchain-xgasdev.md)
+## What this repository is and is not
 
-- First bot pool 32 minutes after launch; 59–65 permissionless Uniswap v4 pools on a token minutes old.
-- Pools initialized at 70–98% fee tiers. A buyer routed through one loses most of the input to fees.
-- A price ladder: successive `Initialize` calls with no tokens deposited walked the quoted price of a sibling pool about 17x with no trade touching liquidity.
-- Liquidity added and removed by the same wallet within one or a few blocks (JIT +dL/−dL).
-- A constant 19.92 USDG side payment on every fill.
-- Some wallets call the same public OKX DEX Router. That shared route does not establish common control; see the [router correction](forensics/record/50-cluster.md#public-router-correction-2026-10-03).
+Every file under `record/` is written to be read cold by an independent reviewer. Claims about third-party wallets, pools, or docket entries cite explicit addresses, transaction hashes, block ranges, primary data files, or PACER docket numbers.
 
-**The cluster** — [`50-cluster.md`](forensics/record/50-cluster.md)
+This repository is not a claim that any on-chain address is a named natural person, firm, or single coordinating operator. It does not join Robinhood Chain 4663 addresses or Pons V2 to *Aguilar v. Baton Corporation Ltd.*, No. 1:25-cv-00880 (S.D.N.Y.), where the author is not a party, counsel, or named witness.
 
-- Three resident wallets: one created pools on 532 distinct tokens in under a month. Net USDG per token is near zero: they are a presence layer on every launch, not a per-token heist.
-- Funding topology, the public-router correction, and what each link does and does not prove.
+## Findings in the cold record (Robinhood Chain 4663)
 
-**Detection, not instruction.** The five market-structure indicators in the record are written as detection rules. Pool-count and fee-tier scores for 201 pump.fun tokens are in [`forensics/pumpfun_shape_scores.json`](forensics/pumpfun_shape_scores.json).
+### XGAS.DEV launch, Robinhood Chain 4663, 2026-09-26
 
-## The record
+File: [`record/40-onchain-xgasdev.md`](record/40-onchain-xgasdev.md) | Data: [`data/xgas_pools_classified.json`](data/xgas_pools_classified.json) | Chart: [`exhibits/xgasdev_price_bots.png`](exhibits/xgasdev_price_bots.png)
+
+- First third-party high-fee pool initialized 32 minutes after launch; 59 classified permissionless Uniswap v4 pools in the primary JSON (59 to 65 across broader launch-window snapshots) on a token minutes old (`0x006D2D9e65f847e8B5f5053C9eb3a7824ec7dFa3`).
+- Observed side-pool static fee tiers of 70% to 98% on XGAS.DEV (Uniswap v4 maximum fee is `1,000,000` = 100%).
+- A quoted-price ladder formed by `Initialize` calls with zero tokens deposited, walking a sibling USDG pool quoted price about 17x with no trade touching liquidity.
+- Same-wallet liquidity added and removed within one or a few blocks (JIT `+dL` / `-dL`).
+- A constant 19.92 USDG side payment observed on sampled fills.
+- Some wallets called OKX's public Robinhood DEX Router at `0x6e2a35a7ad683cf634d91492d73bb7ff774c6919`. Shared use of `0x6e2a35a7ad683cf634d91492d73bb7ff774c6919` does not establish a single operator or common control. See [`record/50-cluster.md`](record/50-cluster.md#public-router-correction-2026-10-03).
+
+### Resident addresses and attribution tiers
+
+Files: [`record/50-cluster.md`](record/50-cluster.md), [`record/45-attribution-boundary.md`](record/45-attribution-boundary.md), [`record/55-evidence-tier-rubric.md`](record/55-evidence-tier-rubric.md)
+
+- Three resident EOAs: `0x3e6bc0ec610a0241e2c63362798885a7d387c99a` touched 532 distinct tokens in under a month, `0x7a62a31aa78c330a74d93b25ac7d376139fa4999` touched 201, and `0x62a4ec1fa3f770a13b425b48e0e31e4a5e98bf0c` touched 22.
+- Net USDG per token is near zero on the recorded sample. That is single-address persistence plus a small net flow. It is not proof that the three EOAs are one operator, and it is not a closed PnL.
+- Full verified 42-character addresses extracted from repo data live in [`record/results/resident-addresses.json`](record/results/resident-addresses.json).
+
+### Strictly separate cross-chain descriptive file (Solana)
+
+Data: [`data/pumpfun_shape_scores.json`](data/pumpfun_shape_scores.json) (SHA-256: `776f0a0814913e3c19f077a55101e5773b7034c8463a9ee37dd1a96269a68cf0`)
+
+- Pool-count and shape scores for 201 Solana `pump.fun` tokens are stored under `data/` strictly for cross-chain indicator calibration and false-positive testing.
+- Solana `pump.fun` scores are separate from Robinhood Chain 4663 empirical findings, do not enter Kingmakers Table 1, and do not establish common operators across chains.
+
+## Kingmakers companion pin
+
+- Paper DOI: [10.5281/zenodo.24758966](https://doi.org/10.5281/zenodo.24758966)
+- Abstract and method pin: [`record/190-kingmakers-abstract.md`](record/190-kingmakers-abstract.md)
+- Author-address firewall: [`methods/author_firewall.py`](methods/author_firewall.py)
+- Note on frozen rig list: the 259-rig frozen JSON (`2026-10-13.json`) is archived on the separate Kingmakers study release (`kingmaker-test`, commits `5311e50` and `9838e55`) and is not fabricated inside this branch.
+
+## The cold record
 
 | File | Contents |
 |---|---|
-| [`00-index.md`](forensics/record/00-index.md) | Overview |
-| [`20-litigation.md`](forensics/record/20-litigation.md) | Aguilar v. Baton Corporation Ltd (S.D.N.Y. 1:25-cv-00880): public docket |
-| [`40-onchain-xgasdev.md`](forensics/record/40-onchain-xgasdev.md) | Launch forensics and five market-structure indicators |
-| [`50-cluster.md`](forensics/record/50-cluster.md) | Wallet map and funding |
-| [`60-launch-replay.md`](forensics/record/60-launch-replay.md) | LAUNCH pool timing, liquidity exits, and bounded price-print replay |
-| [`70-cadence-matrix.md`](forensics/record/70-cadence-matrix.md) | Historical token-swap signal comparison with a frozen poolset |
-| [`90-high-fee-lp-screen.md`](forensics/record/90-high-fee-lp-screen.md) | V4 no-hook LP firehose activity, cash overlap, and gas hurdles |
-| [`95-v4-fee-cutoff-sensitivity.md`](forensics/record/95-v4-fee-cutoff-sensitivity.md) | Fee-cutoff sensitivity for quote-only LP activity |
+| [`record/00-index.md`](record/00-index.md) | Record index and fixed Robinhood Chain 4663 contract addresses |
+| [`record/10-scope.md`](record/10-scope.md) | Inclusion and exclusion rules for the cold record |
+| [`record/20-litigation.md`](record/20-litigation.md) | *Aguilar v. Baton* (S.D.N.Y. 1:25-cv-00880): verified Dkt. 184 and Dkt. 190 summary |
+| [`record/40-onchain-xgasdev.md`](record/40-onchain-xgasdev.md) | XGAS.DEV launch forensics and five observable market-structure indicators |
+| [`record/45-attribution-boundary.md`](record/45-attribution-boundary.md) | Ten-row attribution boundary separating chains, infrastructure, EOAs, author, and litigation |
+| [`record/50-cluster.md`](record/50-cluster.md) | Resident EOA coverage grid, Tier A/B funding topology, and 2026-10-03 OKX router correction |
+| [`record/55-evidence-tier-rubric.md`](record/55-evidence-tier-rubric.md) | Formal Tier A, Tier A-minus, Tier B, and Tier C common-control rubric |
+| [`record/60-launch-replay.md`](record/60-launch-replay.md) | LAUNCH pool births, liquidity exits, and bounded print replay |
+| [`record/70-cadence-matrix.md`](record/70-cadence-matrix.md) | Frozen-poolset 24-hour burst cadence matrix |
+| [`record/90-high-fee-lp-screen.md`](record/90-high-fee-lp-screen.md) | 24-hour Uniswap v4 zero-hook high-fee LP activity screen |
+| [`record/95-v4-fee-cutoff-sensitivity.md`](record/95-v4-fee-cutoff-sensitivity.md) | 50%, 70%, 90%, and 99% static-fee cutoff sensitivity |
+| [`record/120-pons-hook-and-burst-universe.md`](record/120-pons-hook-and-burst-universe.md) | Pons V2 Meme Hook identification and burst-universe screen |
+| [`record/190-kingmakers-abstract.md`](record/190-kingmakers-abstract.md) | Kingmakers v2 abstract and archive pin |
 
-Raw data: [`forensics/*.json`](forensics/). Chart: [`exhibits/xgasdev_price_bots.png`](exhibits/xgasdev_price_bots.png).
+## Verification and reproducibility
 
-## Other material in this repository
+See [`REPRODUCE.md`](REPRODUCE.md). Run the fail-closed cold-record hygiene linter and address verification scripts locally:
 
-[`DEMO.md`](DEMO.md) describes a separate reproduction of the same market structure on Solana, with its scripts in `forensics/book/` and `forensics/therig-src/`. It is the author's own activity, not third-party evidence, and is kept apart from the record above.
+```sh
+python3 scripts/lint_cold_record.py
+python3 methods/expand_residents.py
+python3 methods/author_firewall.py
+```
+
+## License and citation
+
+Cold record text and documentation: CC-BY-4.0. See [`CITATION.cff`](CITATION.cff).
+
+Cite as: Dunn, Jarett. *Kingmakers: Liquidity Rigs and Which Identical Charts Run*. Zenodo, 2026. DOI `10.5281/zenodo.24758966`.

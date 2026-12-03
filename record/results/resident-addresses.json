@@ -1,0 +1,124 @@
+{
+  "chain_id": 4663,
+  "network": "Robinhood Chain",
+  "generated_by": "methods/expand_residents.py",
+  "verified_addresses": {
+    "3e6b": {
+      "address": "0x3e6bc0ec610a0241e2c63362798885a7d387c99a",
+      "role": "Resident EOA (532 tokens in 50-cluster.md; 8 XGAS.DEV pools)",
+      "sources": [
+        "data/xgas_pools_classified.json"
+      ],
+      "status": "verified_from_repo_data"
+    },
+    "7a62": {
+      "address": "0x7a62a31aa78c330a74d93b25ac7d376139fa4999",
+      "role": "Resident EOA (201 tokens in 50-cluster.md; 11 XGAS.DEV pools)",
+      "sources": [
+        "data/xgas_beneficiaries.json",
+        "data/xgas_pools_classified.json"
+      ],
+      "status": "verified_from_repo_data"
+    },
+    "62a4": {
+      "address": "0x62a4ec1fa3f770a13b425b48e0e31e4a5e98bf0c",
+      "role": "Resident EOA (22 tokens in 50-cluster.md; 6 XGAS.DEV pools)",
+      "sources": [
+        "data/xgas_pools_classified.json"
+      ],
+      "status": "verified_from_repo_data"
+    },
+    "0578": {
+      "address": "0x05783022615f76de7e887aed81307ae39206aa95",
+      "role": "XGAS.DEV JIT counterparty (2 XGAS.DEV pools)",
+      "sources": [
+        "data/xgas_pools_classified.json"
+      ],
+      "status": "verified_from_repo_data"
+    },
+    "7af2": {
+      "address": "0x7af2fda13652abb00e02d1bc655fb3884498ac30",
+      "role": "XGAS.DEV JIT counterparty (1 XGAS.DEV pool in xgas_pools_classified.json)",
+      "sources": [
+        "data/xgas_pools_classified.json"
+      ],
+      "status": "verified_from_repo_data"
+    },
+    "hub": {
+      "address": "0xcc4bc7882d5ec4a3716e589ab3d816b61ae47a1a",
+      "role": "Recorded Relay funding hub address in xgas_beneficiaries.json",
+      "sources": [
+        "data/xgas_beneficiaries.json"
+      ],
+      "status": "verified_from_repo_data"
+    },
+    "relay_solver": {
+      "address": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+      "role": "Relay solver address in xgas_beneficiaries.json",
+      "sources": [
+        "data/xgas_beneficiaries.json"
+      ],
+      "status": "verified_from_repo_data"
+    },
+    "second_hook": {
+      "address": "0xe337e5c49d852526270876d4e925c530809345c7",
+      "role": "Second XGAS.DEV hook deployed in factory_logs.json",
+      "sources": [
+        "data/factory_logs.json"
+      ],
+      "status": "verified_from_repo_data"
+    },
+    "second_hook_creator": {
+      "address": "0xe1a72d04f750be30492089823187e74cc045c5bc",
+      "role": "Deployer of second XGAS.DEV hook in factory_logs.json and xgas_pools_classified.json",
+      "sources": [
+        "data/factory_logs.json",
+        "data/xgas_pools_classified.json"
+      ],
+      "status": "verified_from_repo_data"
+    }
+  },
+  "infrastructure_allowlist": {
+    "okx_dex_router": "0x6e2a35a7ad683cf634d91492d73bb7ff774c6919",
+    "relay_approval_proxy": "0xccc88a9d1b4ed6b0eaba998850414b24f1c315be",
+    "uniswap_v4_pool_manager": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "uniswap_v4_position_manager": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "pons_v2_factory": "0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e",
+    "pons_v2_meme_hook": "0xe5e702641ea86f4ae6cc3cdaed2b886f976be044",
+    "permit2": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "robinhood_weth": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+    "xgas_dev_token": "0x006d2d9e65f847e8b5f5053c9eb3a7824ec7dfa3",
+    "launch_token": "0x6c7c3113bfa9eef3e716a4912d9b0dc47aefe796"
+  },
+  "external_scratchpad_pending": {
+    "refiller": {
+      "address": null,
+      "recorded_prefix": "53091256",
+      "status": "pending_external_scratchpad",
+      "required_source": "refiller_summary.json or Robinhood Chain 4663 RPC/Blockscout",
+      "note": "Multi-recipient gas hot wallet (2,578 recipients in last 5,000 transfers); Tier B infrastructure."
+    },
+    "funder_a": {
+      "address": null,
+      "recorded_prefix": "80bd8d9f6e",
+      "status": "pending_external_scratchpad",
+      "required_source": "cluster_etherscan.json or Robinhood Chain 4663 RPC/Blockscout",
+      "note": "Upstream sender of 2.53 ETH in Tier B gas funding chain."
+    },
+    "funder_b": {
+      "address": null,
+      "recorded_prefix": "1786dc58",
+      "recorded_suffix": "9617b6",
+      "status": "pending_external_scratchpad",
+      "required_source": "cluster_etherscan.json or Robinhood Chain 4663 RPC/Blockscout",
+      "note": "Intermediate sender to refiller in Tier B gas funding chain."
+    },
+    "okx_deployer": {
+      "address": null,
+      "recorded_prefix": "eb33b04b",
+      "status": "pending_external_scratchpad",
+      "required_source": "OKX DexRouter creation tx on Robinhood Chain 4663",
+      "note": "Public infrastructure deployer; never common-control evidence for router callers."
+    }
+  }
+}
