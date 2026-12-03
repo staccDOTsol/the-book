@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/pons_launch_cadence.schema.json",
+  "title": "Pons V2 24-hour launch cadence summary",
+  "description": "Schema for forensics/results/pons-v2-launch-cadence-24h.json (blocks 77940490 to 78796050 on Robinhood Chain 4663).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "source",
+    "factory",
+    "topics",
+    "window",
+    "launches",
+    "launchesPerMinute",
+    "pairTokenSummary",
+    "pairTokenCounts",
+    "launchConfigIdCounts",
+    "graduationsInWindow",
+    "graduationsOfSameWindowLaunches",
+    "graduationsOfEarlierLaunches"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "source": { "type": "string" },
+    "factory": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+    "topics": {
+      "type": "object",
+      "required": ["TokenLaunched", "PoolGraduated"],
+      "properties": {
+        "TokenLaunched": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+        "PoolGraduated": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" }
+      }
+    },
+    "window": {
+      "type": "object",
+      "required": ["fromBlock", "toBlock", "fromUtc", "toUtc", "inclusiveBlockRange"],
+      "properties": {
+        "fromBlock": { "type": "integer", "minimum": 1 },
+        "toBlock": { "type": "integer", "minimum": 1 },
+        "fromUtc": { "type": "string" },
+        "toUtc": { "type": "string" },
+        "inclusiveBlockRange": { "type": "boolean" }
+      }
+    },
+    "launches": { "type": "integer", "minimum": 0 },
+    "launchesPerMinute": { "type": "number", "minimum": 0 },
+    "pairTokenSummary": {
+      "type": "object",
+      "required": ["nativeEth", "usdg", "otherErc20"],
+      "properties": {
+        "nativeEth": { "type": "integer", "minimum": 0 },
+        "usdg": { "type": "integer", "minimum": 0 },
+        "otherErc20": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "pairTokenCounts": { "type": "object" },
+    "launchConfigIdCounts": { "type": "object" },
+    "graduationsInWindow": { "type": "integer", "minimum": 0 },
+    "graduationsOfSameWindowLaunches": { "type": "integer", "minimum": 0 },
+    "graduationsOfEarlierLaunches": { "type": "integer", "minimum": 0 }
+  }
+}

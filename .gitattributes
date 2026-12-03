@@ -1,5 +1,10 @@
 record/** linguist-documentation
+detection/*.md linguist-documentation
 data/*.json linguist-language=JSON
+schemas/*.json linguist-language=JSON
+outputs/*.json linguist-language=JSON
 methods/*.py linguist-language=Python
 scripts/*.py linguist-language=Python
+detection/*.py linguist-language=Python
+tests/*.py linguist-language=Python
 exhibits/*.png binary

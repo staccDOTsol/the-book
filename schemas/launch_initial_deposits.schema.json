@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/launch_initial_deposits.schema.json",
+  "title": "LAUNCH token initial pool deposit receipts",
+  "description": "Schema for forensics/results/launch-initial-deposits.json.",
+  "type": "object",
+  "required": ["source", "decimals", "caveat", "pools"],
+  "properties": {
+    "source": { "type": "string" },
+    "decimals": { "type": "object" },
+    "caveat": { "type": "string" },
+    "pools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "poolNumber",
+          "feePips",
+          "initializeTx",
+          "block",
+          "nativeTxValueWei",
+          "usdGDeposited",
+          "launchDeposited",
+          "transfersToPoolManager"
+        ],
+        "properties": {
+          "poolNumber": { "type": "integer", "minimum": 1 },
+          "feePips": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+          "initializeTx": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+          "block": { "type": "integer", "minimum": 1 },
+          "nativeTxValueWei": { "type": "string" },
+          "usdGDeposited": { "type": "string" },
+          "launchDeposited": { "type": "string" },
+          "firstLaterVerifiedTokenBuyPrintUsd": { "type": ["string", "null"] },
+          "usdGPlusLaunchAtLaterPrintUsd": { "type": ["string", "null"] },
+          "twoSidedPoolRatioNominalUsd": { "type": ["string", "null"] },
+          "transfersToPoolManager": { "type": "array" }
+        }
+      }
+    }
+  }
+}

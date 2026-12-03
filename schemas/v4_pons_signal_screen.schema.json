@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/v4_pons_signal_screen.schema.json",
+  "title": "Uniswap v4 Pons hook and burst universe screen",
+  "description": "Schema for forensics/results/v4-pons-signal-screen-24h.json.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "chainId",
+    "fromBlock",
+    "toBlock",
+    "source",
+    "hookAddress",
+    "hookBirths",
+    "hookAllQuotes",
+    "hookEthUsdgQuotes",
+    "strictFunded4Or5Tokens",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "chainId": { "const": 4663 },
+    "fromBlock": { "type": "integer", "minimum": 1 },
+    "toBlock": { "type": "integer", "minimum": 1 },
+    "source": { "type": "string" },
+    "hookAddress": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+    "hookBirths": { "type": "integer", "minimum": 0 },
+    "hookAllQuotes": { "type": "object" },
+    "hookEthUsdgQuotes": { "type": "object" },
+    "hookQuoteOtherThanEthUsdg": { "type": "integer", "minimum": 0 },
+    "strictFunded4Or5Tokens": { "type": "integer", "minimum": 0 },
+    "rules": { "type": "object" }
+  }
+}

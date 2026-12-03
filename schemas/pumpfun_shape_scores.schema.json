@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/pumpfun_shape_scores.schema.json",
+  "title": "Solana pump.fun shape scores snapshot",
+  "description": "Schema for forensics/pumpfun_shape_scores.json (201 Solana pump.fun tokens scored on pool-shape metrics). Strictly calibration data separate from Robinhood Chain 4663.",
+  "type": "array",
+  "minItems": 201,
+  "maxItems": 201,
+  "items": {
+    "type": "object",
+    "required": [
+      "symbol",
+      "mint",
+      "total_pools",
+      "burst10m",
+      "zero_liq_pools",
+      "ladder_spread",
+      "main_liq",
+      "main_vol_share",
+      "side_vol_max",
+      "mcap"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "symbol": { "type": "string", "minLength": 1 },
+      "mint": {
+        "type": "string",
+        "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+      },
+      "total_pools": { "type": "integer", "minimum": 1 },
+      "burst10m": { "type": "integer", "minimum": 1 },
+      "zero_liq_pools": { "type": "integer", "minimum": 0 },
+      "ladder_spread": { "type": "number", "minimum": 0 },
+      "main_liq": { "type": "number", "minimum": 0 },
+      "main_vol_share": { "type": "number", "minimum": 0, "maximum": 1 },
+      "side_vol_max": { "type": "number", "minimum": 0 },
+      "mcap": { "type": "number", "minimum": 0 }
+    }
+  }
+}

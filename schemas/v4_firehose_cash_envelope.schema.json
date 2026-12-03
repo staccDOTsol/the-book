@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/v4_firehose_cash_envelope.schema.json",
+  "title": "Uniswap v4 24-hour high-fee firehose cash envelope",
+  "description": "Schema for forensics/results/v4-firehose-cash-envelope-24h.json.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "source",
+    "entryRule",
+    "entryWindow",
+    "quotePairBirths",
+    "legalQuoteOnlyEntries",
+    "initialCashUsd",
+    "holdsMinutes"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "source": { "type": "string" },
+    "entryRule": { "type": "string" },
+    "entryWindow": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } },
+    "quotePairBirths": { "type": "integer", "minimum": 0 },
+    "legalQuoteOnlyEntries": { "type": "integer", "minimum": 0 },
+    "initialCashUsd": { "type": "number", "minimum": 0 },
+    "holdsMinutes": { "type": "object" }
+  }
+}

@@ -37,9 +37,10 @@ Files: [`record/50-cluster.md`](record/50-cluster.md), [`record/45-attribution-b
 
 ### Strictly separate cross-chain descriptive file (Solana)
 
-Data: [`data/pumpfun_shape_scores.json`](data/pumpfun_shape_scores.json) (SHA-256: `776f0a0814913e3c19f077a55101e5773b7034c8463a9ee37dd1a96269a68cf0`)
+Data: [`data/pumpfun_shape_scores.json`](data/pumpfun_shape_scores.json) (SHA-256: `776f0a0814913e3c19f077a55101e5773b7034c8463a9ee37dd1a96269a68cf0`) | Calibration output: [`outputs/pumpfun_calibration_results.json`](outputs/pumpfun_calibration_results.json) | Detection spec: [`detection/SPEC.md`](detection/SPEC.md)
 
 - Pool-count and shape scores for 201 Solana `pump.fun` tokens are stored under `data/` strictly for cross-chain indicator calibration and false-positive testing.
+- Verified calibration summary: 199 of 201 tokens (99.00%) have at least one zero-liquidity pool, and 125 of 201 (62.19%) have a 10-minute burst of at least 2 pools. The modal pattern is a two-pool dust template (59 strict twin-template tokens), not an XGAS-style rig; only 11 of 201 (5.47%) satisfy the multi-metric XGAS-analog filter (`total_pools >= 10`, `zero_liq_pools >= 5`, `burst10m >= 3`, `side_vol_max >= 10,000`).
 - Solana `pump.fun` scores are separate from Robinhood Chain 4663 empirical findings, do not enter Kingmakers Table 1, and do not establish common operators across chains.
 
 ## Kingmakers companion pin
@@ -69,12 +70,17 @@ Data: [`data/pumpfun_shape_scores.json`](data/pumpfun_shape_scores.json) (SHA-25
 
 ## Verification and reproducibility
 
-See [`REPRODUCE.md`](REPRODUCE.md). Run the fail-closed cold-record hygiene linter and address verification scripts locally:
+See [`REPRODUCE.md`](REPRODUCE.md), [`MANIFEST.json`](MANIFEST.json), and [`detection/SPEC.md`](detection/SPEC.md). Run the fail-closed cold-record linter, manifest verifier, Solana calibration script, address firewall, and false-positive detector test suite locally:
 
 ```sh
 python3 scripts/lint_cold_record.py
+python3 scripts/verify.py
+python3 scripts/calibrate_pumpfun.py
+python3 detection/detector.py
 python3 methods/expand_residents.py
 python3 methods/author_firewall.py
+python3 -m unittest discover -s tests -p "test_*.py" -v
+python3 -m unittest discover -s forensics -p "test_*.py" -v
 ```
 
 ## License and citation

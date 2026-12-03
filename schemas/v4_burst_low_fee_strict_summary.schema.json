@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/v4_burst_low_fee_strict_summary.schema.json",
+  "title": "Uniswap v4 low-fee strict burst summary",
+  "description": "Schema for forensics/results/v4-burst-low-fee-strict-summary-24h.json.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "source",
+    "capitalModel",
+    "signalTiming",
+    "ethUsdAssumption",
+    "subset",
+    "strictSummaries",
+    "rows"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "source": { "type": "string" },
+    "capitalModel": { "type": "string" },
+    "signalTiming": { "type": "string" },
+    "ethUsdAssumption": { "type": "string" },
+    "subset": { "type": "string" },
+    "strictSummaries": { "type": "object" },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "token",
+          "poolId",
+          "signalBlock",
+          "feePips",
+          "quoteAsset",
+          "activated",
+          "exitReason",
+          "principalExitSpotMarkUsd",
+          "feeExitSpotMarkUsd",
+          "totalExitSpotMarkUsd",
+          "feeSwapCount"
+        ],
+        "properties": {
+          "rule": { "type": "string" },
+          "token": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+          "poolId": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+          "signalBlock": { "type": "integer", "minimum": 1 },
+          "feePips": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+          "quoteAsset": { "type": "string" },
+          "activated": { "type": "boolean" },
+          "exitReason": { "type": "string" },
+          "exitObservationBlock": { "type": ["integer", "null"] },
+          "withdrawEarliestBlock": { "type": ["integer", "null"] },
+          "principalExitSpotMarkUsd": { "type": "string" },
+          "feeExitSpotMarkUsd": { "type": "string" },
+          "totalExitSpotMarkUsd": { "type": "string" },
+          "feeSwapCount": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

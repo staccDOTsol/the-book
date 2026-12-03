@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/manifest.schema.json",
+  "title": "Kingmakers and the-book verification manifest",
+  "description": "Pinned chain, block, RPC, dataset SHA-256 digest, schema, crosswalk, and metric verification manifest. Strictly separates Robinhood Chain 4663 empirical claims from Solana pump.fun snapshot calibration.",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "precedence",
+    "chain",
+    "windows",
+    "contracts",
+    "resident_addresses_verified",
+    "infrastructure_allowlist",
+    "datasets",
+    "metrics",
+    "rpc_specs",
+    "crosswalks"
+  ],
+  "properties": {
+    "manifest_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "precedence": {
+      "type": "object",
+      "required": ["rule", "order", "note"],
+      "properties": {
+        "rule": {
+          "const": "later_file_wins_only_if_hash_matches_and_schema_passes"
+        },
+        "order": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "type": "string" }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "chain": {
+      "type": "object",
+      "required": ["chain_id", "name", "public_rpc", "blockscout", "user_agent_required"],
+      "properties": {
+        "chain_id": { "const": 4663 },
+        "name": { "const": "Robinhood Chain" },
+        "public_rpc": { "const": "https://rpc.mainnet.chain.robinhood.com" },
+        "blockscout": { "const": "https://robinhoodchain.blockscout.com" },
+        "user_agent_required": { "const": true },
+        "secondary_rpc": { "type": "string" }
+      }
+    },
+    "windows": {
+      "type": "object",
+      "required": ["main", "holdout", "screen_24h", "xgas_launch"],
+      "properties": {
+        "main": {
+          "type": "object",
+          "required": ["start_utc", "end_utc", "start_block", "end_block", "trades_follow_block"],
+          "properties": {
+            "start_utc": { "const": "2026-09-28T17:45:00Z" },
+            "end_utc": { "const": "2026-10-12T17:44:59Z" },
+            "start_block": { "const": 74986765 },
+            "end_block": { "const": 86859346 },
+            "trades_follow_block": { "const": 87700165 }
+          }
+        },
+        "holdout": {
+          "type": "object",
+          "required": ["start_utc", "end_utc", "start_block", "end_block"],
+          "properties": {
+            "start_utc": { "const": "2026-09-13T20:13:00Z" },
+            "end_utc": { "const": "2026-09-27T20:13:59Z" },
+            "start_block": { "const": 62231755 },
+            "end_block": { "const": 74216090 }
+          }
+        },
+        "screen_24h": {
+          "type": "object",
+          "required": ["start_utc", "end_utc", "start_block", "end_block"],
+          "properties": {
+            "start_utc": { "const": "2026-10-02T04:17:55Z" },
+            "end_utc": { "const": "2026-10-03T04:17:55Z" },
+            "start_block": { "const": 77940490 },
+            "end_block": { "const": 78796050 }
+          }
+        },
+        "xgas_launch": {
+          "type": "object",
+          "required": ["date_utc", "first_swap_window", "first_bot_pool_utc"],
+          "properties": {
+            "date_utc": { "const": "2026-09-26" },
+            "first_swap_window": { "const": "04:59 to 17:35" },
+            "first_bot_pool_utc": { "const": "05:31" }
+          }
+        }
+      }
+    },
+    "contracts": {
+      "type": "object",
+      "required": [
+        "pons_factory",
+        "pons_hook",
+        "poolmanager",
+        "positionmanager",
+        "stateview",
+        "quoter_v4",
+        "permit2",
+        "weth",
+        "usdg",
+        "xgas_token",
+        "launch_token",
+        "okx_dex_router",
+        "relay_approval_proxy"
+      ],
+      "properties": {
+        "pons_factory": { "const": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e" },
+        "pons_hook": { "const": "0xE5e702641Ea86F4ae6cC3cDaeD2B886f976Be044" },
+        "poolmanager": { "const": "0x8366a39CC670B4001A1121B8F6A443A643e40951" },
+        "positionmanager": { "const": "0x58daec3116aae6D93017bAAea7749052E8a04fA7" },
+        "stateview": { "const": "0xF3334192D15450CdD385c8B70e03f9A6bD9E673b" },
+        "quoter_v4": { "const": "0x8Dc178eFB8111BB0973Dd9d722ebeFF267c98F94" },
+        "permit2": { "const": "0x000000000022D473030F116dDEE9F6B43aC78BA3" },
+        "weth": { "const": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73" },
+        "usdg": { "const": "0x5fc5360d0400a0fd4f2af552add042d716f1d168" },
+        "xgas_token": { "const": "0x006D2D9e65f847e8B5f5053C9eb3a7824ec7dFa3" },
+        "launch_token": { "const": "0x6c7c3113bfa9eef3e716a4912d9b0dc47aefe796" },
+        "okx_dex_router": { "const": "0x6e2a35a7ad683cf634d91492d73bb7ff774c6919" },
+        "relay_approval_proxy": { "const": "0xCcC88a9d1B4ED6b0EABA998850414b24f1c315bE" }
+      }
+    },
+    "resident_addresses_verified": {
+      "type": "object",
+      "required": ["3e6b", "7a62", "62a4", "0578", "7af2"],
+      "properties": {
+        "3e6b": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" },
+        "7a62": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" },
+        "62a4": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" },
+        "0578": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" },
+        "7af2": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" }
+      }
+    },
+    "infrastructure_allowlist": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["role", "address", "common_control_evidence"],
+        "properties": {
+          "role": { "type": "string" },
+          "address": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+          "common_control_evidence": { "const": false }
+        }
+      }
+    },
+    "datasets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "chain_scope", "tier", "required", "sha256", "media", "checks"],
+        "properties": {
+          "id": { "type": "string" },
+          "path": { "type": "string" },
+          "alt_paths": { "type": "array", "items": { "type": "string" } },
+          "chain_scope": { "enum": ["robinhood_4663", "solana_pumpfun_calibration"] },
+          "tier": {
+            "enum": [
+              "cold_primary",
+              "cold_exhibit",
+              "secondary_model",
+              "strategy_counterfactual",
+              "external_branch"
+            ]
+          },
+          "required": { "type": "boolean" },
+          "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": ["integer", "null"], "minimum": 0 },
+          "media": { "enum": ["application/json", "text/csv", "image/png"] },
+          "rows": { "type": ["integer", "null"], "minimum": 0 },
+          "schema": { "type": ["string", "null"] },
+          "csv_required_columns": { "type": "array", "items": { "type": "string" } },
+          "collector": { "type": "string" },
+          "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "chain_scope", "source_file", "value", "tolerance", "rederivation"],
+        "properties": {
+          "id": { "type": "string" },
+          "chain_scope": { "enum": ["robinhood_4663", "solana_pumpfun_calibration"] },
+          "source_file": { "type": "string" },
+          "source_quote": { "type": "string" },
+          "value": { "type": ["number", "string", "boolean", "array", "object"] },
+          "tolerance": {
+            "type": "object",
+            "properties": {
+              "abs": { "type": "number" },
+              "rel": { "type": "number" },
+              "exact": { "type": "boolean" }
+            }
+          },
+          "rederivation": { "type": "string" },
+          "dataset_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "rpc_specs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "method", "description", "assert"],
+        "properties": {
+          "id": { "type": "string" },
+          "method": {
+            "enum": [
+              "eth_chainId",
+              "eth_getCode",
+              "eth_call",
+              "eth_getLogs",
+              "eth_getTransactionByHash",
+              "eth_getTransactionReceipt",
+              "eth_blockNumber"
+            ]
+          },
+          "params_template": { "type": "object" },
+          "from_block": { "type": "integer" },
+          "to_block": { "type": "integer" },
+          "description": { "type": "string" },
+          "assert": { "type": "object" },
+          "independent_sources": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "crosswalks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "left", "right", "key", "required"],
+        "properties": {
+          "id": { "type": "string" },
+          "left": { "type": "string" },
+          "right": { "type": "string" },
+          "key": { "type": "string" },
+          "required": { "type": "boolean" },
+          "expect": { "type": "object" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": [
+            "row_count",
+            "field_exists",
+            "json_path_equal",
+            "json_summary_equal",
+            "sentinel_row",
+            "no_duplicate_field",
+            "csv_column_count",
+            "csv_value_counts",
+            "csv_row_match",
+            "value_in_range"
+          ]
+        },
+        "expect": {},
+        "field": { "type": "string" },
+        "path": { "type": "string" },
+        "mint": { "type": "string" },
+        "where": { "type": "object" }
+      }
+    }
+  }
+}

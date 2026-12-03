@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/xgas_pools_classified.schema.json",
+  "title": "XGAS.DEV classified Uniswap v4 pools on Robinhood Chain 4663",
+  "description": "Schema for forensics/xgas_pools_classified.json (59 pools initialized on XGAS.DEV 0x006D2D9e65f847e8B5f5053C9eb3a7824ec7dFa3 on 2026-09-26).",
+  "type": "array",
+  "minItems": 59,
+  "maxItems": 65,
+  "items": {
+    "type": "object",
+    "required": [
+      "time",
+      "pool",
+      "creator",
+      "tag",
+      "fee",
+      "tick",
+      "hook",
+      "v",
+      "l",
+      "pair",
+      "gas"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "time": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]:[0-5][0-9]Z$" },
+      "pool": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+      "creator": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+      "tag": { "type": ["string", "null"] },
+      "fee": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+      "tick": { "type": "integer", "minimum": 1 },
+      "hook": { "type": "string", "pattern": "^[0-9a-fA-F]{8}$" },
+      "v": { "type": "number", "minimum": 0 },
+      "l": { "type": "number", "minimum": 0 },
+      "pair": { "type": "string", "minLength": 1 },
+      "gas": { "type": "boolean" }
+    }
+  }
+}

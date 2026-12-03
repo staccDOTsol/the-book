@@ -1,0 +1,140 @@
+{
+  "spec_version": "1.0.0",
+  "scope_note": "Behavioral market-structure indicator pack derived from record/40-onchain-xgasdev.md and record/90-high-fee-lp-screen.md. Outputs a behavioral risk score only; never a proof of common control, operator identity, or legal liability.",
+  "profiles": {
+    "launchpad_new": {
+      "description": "Transaction-level and pool-log profile for Robinhood Chain 4663 (Uniswap v4 side pools).",
+      "available_indicators": ["I1", "I2", "I3", "I4", "I5"],
+      "max_possible_score": 5,
+      "quiet_if_age_days_gte": 7
+    },
+    "snapshot": {
+      "description": "Aggregate pool-shape snapshot profile for Solana pumpfun_shape_scores.json.",
+      "available_indicators": ["I1", "I3"],
+      "unavailable_indicators": ["I2", "I4", "I5"],
+      "max_possible_score": 2,
+      "note": "Indicators I2, I4, and I5 are structurally unavailable on snapshot rows and can never fire. Maximum achievable label is WARN."
+    }
+  },
+  "indicators": {
+    "I1": {
+      "name": "amm_anomaly",
+      "description": "Rapid permissionless side-pool proliferation at or near token birth.",
+      "weight": 1,
+      "launchpad_new": {
+        "pools_within_60m_gte": 8,
+        "burst10m_gte": 5,
+        "min_side_pools_for_burst10m": 8,
+        "quiet_if_age_days_gte": 7
+      },
+      "snapshot": {
+        "burst10m_gte": 5,
+        "zero_liq_pools_gte": 3
+      }
+    },
+    "I2": {
+      "name": "fee_tier",
+      "description": "Punitive static fee tiers on zero-hook side pools (Uniswap v4 pips, 1,000,000 = 100%).",
+      "weight": 1,
+      "launchpad_new": {
+        "min_side_pools": 5,
+        "extreme_fee_pips_min": 700000,
+        "extreme_fee_pips_max_exclusive": 1000000,
+        "elevated_fee_pips_gt": 10000,
+        "bulk_extreme_share_gte": 0.5,
+        "mixed_extreme_count_gte": 5,
+        "mixed_elevated_share_gte": 0.5
+      },
+      "snapshot": {
+        "unavailable": true
+      }
+    },
+    "I3": {
+      "name": "zero_liq_ladder",
+      "description": "High share of zero-liquidity pools paired with a multi-fold quoted price ladder.",
+      "weight": 1,
+      "launchpad_new": {
+        "zero_liq_pools_gte": 5,
+        "zero_liq_share_gte": 0.5,
+        "ladder_spread_gte": 3.0
+      },
+      "snapshot": {
+        "zero_liq_pools_gte": 5,
+        "ladder_spread_gte": 3.0
+      }
+    },
+    "I4": {
+      "name": "jit_pair",
+      "description": "Same non-infrastructure sender adding and removing liquidity inside at most 2 blocks.",
+      "weight": 1,
+      "launchpad_new": {
+        "same_sender_add_remove_blocks_lte": 2,
+        "min_pairs": 3
+      },
+      "snapshot": {
+        "unavailable": true
+      }
+    },
+    "I5": {
+      "name": "side_pay",
+      "description": "Recurring near-constant quote transfer per fill (machine constant, cv <= 0.01).",
+      "weight": 1,
+      "launchpad_new": {
+        "min_fills": 3,
+        "cluster_rel_tol": 0.015,
+        "cv_lte": 0.01
+      },
+      "snapshot": {
+        "unavailable": true
+      }
+    }
+  },
+  "score_thresholds": {
+    "critical_gte": 4,
+    "alert_gte": 3,
+    "warn_gte": 2
+  },
+  "infrastructure_allowlist": [
+    "0x6e2a35a7ad683cf634d91492d73bb7ff774c6919",
+    "0xccc88a9d1b4ed6b0eaba998850414b24f1c315be",
+    "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e",
+    "0xe5e702641ea86f4ae6cc3cdaed2b886f976be044",
+    "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "0x0bd7d308f8e1639fab988df18a8011f41eacad73"
+  ],
+  "fp_calibration_sentinels": {
+    "solana_snapshot_must_be_clear": [
+      {
+        "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+        "symbol": "PUMP",
+        "reason": "Aged major with 16,128 pools and burst10m=1"
+      },
+      {
+        "mint": "8TC93eg35bVJShh7CAcoXNhDCKWnmsdLN39z9Ywkpump",
+        "symbol": "WSOS",
+        "reason": "Modal two-pool twin template (tp=2, b10=2, zlp=1, ls=1)"
+      },
+      {
+        "mint": "CgozZUAkJXYYBEiCmbeECxkQzVihahtncDho7pX9pump",
+        "symbol": "WADDLESLIV",
+        "reason": "Single-pool token with zero_liq_pools=0"
+      },
+      {
+        "mint": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+        "symbol": "arc",
+        "reason": "Multi-pool token with zero_liq_pools=0 and burst10m=1"
+      }
+    ],
+    "solana_snapshot_verified_warn_set": [
+      "CbcyNo7m1amFWqEQm2m4PLv1UNvpcL3C1Ujm6AkzpKoU",
+      "vRseBFqTy9QLmmo5qGiwo74AVpdqqMTnxPqWoWMpump",
+      "nDZknLvfFRp5rgUHdzTrQsmSY5NKzoavqdLjSHVpump",
+      "4QsNTBKwHgyYUUHq9tDzk1CCVu7y5hK7z3GE9R36pump",
+      "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+      "AywAYdNJnSLSXwKWYxDciPjqGRnwp4iZdQptuuQTpump",
+      "7HgfXftRBBqsYtAEYcqjGLQrNJLL6Tww9ek4rE3Apump"
+    ]
+  }
+}

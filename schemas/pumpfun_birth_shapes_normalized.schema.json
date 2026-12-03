@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/pumpfun_birth_shapes_normalized.schema.json",
+  "title": "Solana pump.fun normalized birth shapes",
+  "description": "Schema for forensics/pumpfun_birth_shapes_normalized.json (138 Solana tokens normalized to birth-window pool creation).",
+  "type": "array",
+  "minItems": 138,
+  "maxItems": 138,
+  "items": {
+    "type": "object",
+    "required": [
+      "symbol",
+      "mint",
+      "mcap",
+      "total_pools",
+      "birth_pools_1h",
+      "zl_pools_24h",
+      "ladder_max",
+      "ladder_min"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "symbol": { "type": "string", "minLength": 1 },
+      "mint": { "type": "string", "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$" },
+      "mcap": { "type": "number", "minimum": 0 },
+      "total_pools": { "type": "integer", "minimum": 1 },
+      "birth_pools_1h": { "type": "integer", "minimum": 0 },
+      "zl_pools_24h": { "type": "integer", "minimum": 0 },
+      "ladder_max": { "type": "number", "minimum": 0 },
+      "ladder_min": { "type": "number", "minimum": 0 }
+    }
+  }
+}

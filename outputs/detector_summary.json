@@ -1,0 +1,204 @@
+{
+  "spec_version": "1.0.0",
+  "repo_root": "/Users/stacc/.gemini/antigravity/scratch/the-book",
+  "solana_pumpfun_snapshot": {
+    "source": "pumpfun_shape_scores.json",
+    "n": 201,
+    "label_counts": {
+      "CLEAR": 194,
+      "WARN": 7,
+      "ALERT": 0,
+      "CRITICAL": 0
+    },
+    "indicator_hit_counts": {
+      "I1": 7,
+      "I2": 0,
+      "I3": 81,
+      "I4": 0,
+      "I5": 0
+    },
+    "flagged_tokens": [
+      {
+        "symbol": "e/acc",
+        "mint": "CbcyNo7m1amFWqEQm2m4PLv1UNvpcL3C1Ujm6AkzpKoU",
+        "score": 2,
+        "label": "WARN",
+        "hits": {
+          "I1": true,
+          "I2": null,
+          "I3": true,
+          "I4": null,
+          "I5": null
+        }
+      },
+      {
+        "symbol": "Verse",
+        "mint": "vRseBFqTy9QLmmo5qGiwo74AVpdqqMTnxPqWoWMpump",
+        "score": 2,
+        "label": "WARN",
+        "hits": {
+          "I1": true,
+          "I2": null,
+          "I3": true,
+          "I4": null,
+          "I5": null
+        }
+      },
+      {
+        "symbol": "COLLECT",
+        "mint": "nDZknLvfFRp5rgUHdzTrQsmSY5NKzoavqdLjSHVpump",
+        "score": 2,
+        "label": "WARN",
+        "hits": {
+          "I1": true,
+          "I2": null,
+          "I3": true,
+          "I4": null,
+          "I5": null
+        }
+      },
+      {
+        "symbol": "nub",
+        "mint": "4QsNTBKwHgyYUUHq9tDzk1CCVu7y5hK7z3GE9R36pump",
+        "score": 2,
+        "label": "WARN",
+        "hits": {
+          "I1": true,
+          "I2": null,
+          "I3": true,
+          "I4": null,
+          "I5": null
+        }
+      },
+      {
+        "symbol": "baton",
+        "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+        "score": 2,
+        "label": "WARN",
+        "hits": {
+          "I1": true,
+          "I2": null,
+          "I3": true,
+          "I4": null,
+          "I5": null
+        }
+      },
+      {
+        "symbol": "MICHI",
+        "mint": "AywAYdNJnSLSXwKWYxDciPjqGRnwp4iZdQptuuQTpump",
+        "score": 2,
+        "label": "WARN",
+        "hits": {
+          "I1": true,
+          "I2": null,
+          "I3": true,
+          "I4": null,
+          "I5": null
+        }
+      },
+      {
+        "symbol": "RKC",
+        "mint": "7HgfXftRBBqsYtAEYcqjGLQrNJLL6Tww9ek4rE3Apump",
+        "score": 2,
+        "label": "WARN",
+        "hits": {
+          "I1": true,
+          "I2": null,
+          "I3": true,
+          "I4": null,
+          "I5": null
+        }
+      }
+    ]
+  },
+  "robinhood_4663_xgas_pools_classified": {
+    "source": "xgas_pools_classified.json",
+    "token": "0x006D2D9e65f847e8B5f5053C9eb3a7824ec7dFa3",
+    "score": 2,
+    "label": "WARN",
+    "hits": {
+      "I1": true,
+      "I2": true,
+      "I3": null,
+      "I4": null,
+      "I5": null
+    },
+    "statuses": {
+      "I1": "EVALUATED",
+      "I2": "EVALUATED",
+      "I3": "PARTIAL_NO_PRICE_LADDER",
+      "I4": "UNAVAILABLE",
+      "I5": "UNAVAILABLE"
+    },
+    "details": {
+      "I1": {
+        "total_side_pools": 58,
+        "pools_within_60m": 12,
+        "burst10m": 11,
+        "t0": 1790398756
+      },
+      "I2": {
+        "side_pools_with_fee": 58,
+        "count_fee_70_to_99": 7,
+        "share_fee_70_to_99": 0.1207,
+        "count_fee_gt_1pct": 55,
+        "share_fee_gt_1pct": 0.9483
+      },
+      "I3": {
+        "pools_with_liquidity": 59,
+        "zero_liq_pools": 43,
+        "zero_liq_share": 0.7288,
+        "ladder_spread": null,
+        "note": "zero-liquidity count observed without quoted price ladder telemetry"
+      },
+      "I4": {
+        "jit_pair_count": null,
+        "filtered_infra_events": 0
+      },
+      "I5": {
+        "best_cluster_count": null,
+        "best_cluster_cv": null
+      }
+    }
+  },
+  "robinhood_4663_high_fee_screen_24h": {
+    "source": "high-fee-pool-screen-24h.csv",
+    "distinct_tokens": 502,
+    "label_counts": {
+      "CLEAR": 500,
+      "WARN": 2,
+      "ALERT": 0,
+      "CRITICAL": 0
+    },
+    "flagged_tokens": [
+      {
+        "token": "0x316fa3ab9a8fd8d7567a823dedecf28d9fee2894",
+        "score": 2,
+        "label": "WARN",
+        "hits": {
+          "I1": true,
+          "I2": true,
+          "I3": null,
+          "I4": null,
+          "I5": null
+        },
+        "side_pools": 13,
+        "pools_within_60m": 12
+      },
+      {
+        "token": "0xafdc93ae51e4d9640534f4e44789561c182cdab9",
+        "score": 2,
+        "label": "WARN",
+        "hits": {
+          "I1": true,
+          "I2": true,
+          "I3": null,
+          "I4": null,
+          "I5": null
+        },
+        "side_pools": 25,
+        "pools_within_60m": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/kingmaker_frozen.schema.json",
+  "title": "Kingmakers frozen 259-rig cohort snapshot",
+  "description": "Schema for forensics/kingmaker/frozen/2026-10-13.json (branch kingmaker-test, commits 5311e50 and 9838e55).",
+  "type": "object",
+  "required": ["rigs"],
+  "properties": {
+    "rigs": {
+      "type": "array",
+      "minItems": 259,
+      "maxItems": 259
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/threshold_matrix_no_floor.schema.json",
+  "title": "24-hour threshold matrix (no birth USDG floor, 30-minute hold)",
+  "description": "Schema for forensics/results/threshold-matrix-24h-no-floor-30m.json.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "chainId",
+    "fromTime",
+    "toTime",
+    "entryRule",
+    "exitRule",
+    "priceStatus",
+    "rows"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "chainId": { "const": 4663 },
+    "fromTime": { "type": "string" },
+    "toTime": { "type": "string" },
+    "entryRule": { "type": "string" },
+    "exitRule": { "type": "string" },
+    "priceStatus": { "type": "string" },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "remainingThreshold",
+          "rawPoolBurstTokens",
+          "highFeeBirthTokens",
+          "entryCount24h",
+          "liquidityExitWithin30m",
+          "maxHoldExit30m",
+          "rightCensored",
+          "completeExitWithin30m"
+        ],
+        "properties": {
+          "rule": { "type": "string" },
+          "remainingThreshold": { "type": "string" },
+          "rawPoolBurstTokens": { "type": "integer", "minimum": 0 },
+          "highFeeBirthTokens": { "type": "integer", "minimum": 0 },
+          "entryCount24h": { "type": "integer", "minimum": 0 },
+          "liquidityExitWithin30m": { "type": "integer", "minimum": 0 },
+          "maxHoldExit30m": { "type": "integer", "minimum": 0 },
+          "rightCensored": { "type": "integer", "minimum": 0 },
+          "completeExitWithin30m": { "type": "integer", "minimum": 0 },
+          "medianObservedHoldSeconds": { "type": ["number", "null"] }
+        }
+      }
+    }
+  }
+}

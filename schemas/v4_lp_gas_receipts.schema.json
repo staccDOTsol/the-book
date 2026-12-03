@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/staccDOTsol/the-book/main/schemas/v4_lp_gas_receipts.schema.json",
+  "title": "Sampled Uniswap v4 LP add and remove gas receipts",
+  "description": "Schema for forensics/results/v4-lp-gas-receipts-24h.json.",
+  "type": "object",
+  "required": ["sampleRule", "receipts"],
+  "additionalProperties": false,
+  "properties": {
+    "sampleRule": { "type": "string" },
+    "receipts": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["kind", "tx", "poolId", "block", "gasUsed", "effectiveGasPriceWei", "ethFee"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["later_add", "remove"] },
+          "tx": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+          "poolId": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+          "block": { "type": "integer", "minimum": 1 },
+          "gasUsed": { "type": "integer", "minimum": 1 },
+          "effectiveGasPriceWei": { "type": "integer", "minimum": 0 },
+          "ethFee": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

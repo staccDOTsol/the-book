@@ -1,0 +1,498 @@
+{
+  "manifest": "/Users/stacc/.gemini/antigravity/scratch/the-book/MANIFEST.json",
+  "manifest_version": "1.0.0",
+  "manifest_schema_ok": true,
+  "repo_root": "/Users/stacc/.gemini/antigravity/scratch/the-book",
+  "chain_id": 4663,
+  "datasets": {
+    "pumpfun_shape_scores": {
+      "path": "data/pumpfun_shape_scores.json",
+      "chain_scope": "solana_pumpfun_calibration",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "776f0a0814913e3c19f077a55101e5773b7034c8463a9ee37dd1a96269a68cf0",
+      "bytes": 53104,
+      "schema": "schemas/pumpfun_shape_scores.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "pumpfun_birth_shapes_normalized": {
+      "path": "data/pumpfun_birth_shapes_normalized.json",
+      "chain_scope": "solana_pumpfun_calibration",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "7f74931592457497f2063c3b0c3bb8dd86ef9d8cb52b55d2feb9ea59effcd35a",
+      "bytes": 28929,
+      "schema": "schemas/pumpfun_birth_shapes_normalized.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "xgas_pools_classified": {
+      "path": "data/xgas_pools_classified.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "3f7f947d993f5b0f0263d5f7aa341510cd9ae9349d55ef096e680ace500ec8d0",
+      "bytes": 18326,
+      "schema": "schemas/xgas_pools_classified.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "xgas_beneficiaries": {
+      "path": "data/xgas_beneficiaries.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "4e46b0de5b8c350e757321c3beb3b8165ac96c59bc9bc7e2835280c5cfea6eb5",
+      "bytes": 301164,
+      "schema": "schemas/xgas_beneficiaries.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "factory_logs": {
+      "path": "data/factory_logs.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "ac05a7c1bc83355a1132688b003f8c7cbdd960cabcb0fdddc41ee06d79c709c6",
+      "bytes": 2478,
+      "schema": "schemas/factory_logs.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "hook_pool_matches": {
+      "path": "data/hook_pool_matches.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "73344b18da9e62122bb8faa6d7d1995f3ccd5f4cb5de1aac4b0391d764a432b4",
+      "bytes": 1362,
+      "schema": "schemas/hook_pool_matches.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "xgasdev_price_bots_exhibit": {
+      "path": "exhibits/xgasdev_price_bots.png",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_exhibit",
+      "required": true,
+      "exists": true,
+      "sha256": "d375fa42f9f62ca508305aaf400c4dbe46a65cd37445c09b303efd4eac83b892",
+      "bytes": 343584,
+      "status": "ok"
+    },
+    "high_fee_pool_screen_24h": {
+      "path": "forensics/results/high-fee-pool-screen-24h.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "57e184526864188043da9a33acae0551447062fcc5fcd64be1831658448c3279",
+      "bytes": 547008,
+      "csv_columns": 39,
+      "csv_rows": 884,
+      "status": "ok"
+    },
+    "high_fee_pool_screen_50to70": {
+      "path": "forensics/results/high-fee-pool-screen-50to70-24h.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "5116e85393571650902d4dd8588481263b1c5e25cb0639606e2ad697e39f84d8",
+      "bytes": 67896,
+      "csv_columns": 39,
+      "csv_rows": 107,
+      "status": "ok"
+    },
+    "v4_fee_threshold_screen_24h": {
+      "path": "forensics/results/v4-fee-threshold-screen-24h.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "87aac73edf8b5927afe6b084fa9b3402d9244ff3de41d808a128044630722e59",
+      "bytes": 924,
+      "csv_columns": 20,
+      "csv_rows": 4,
+      "status": "ok"
+    },
+    "launch_initial_deposits": {
+      "path": "forensics/results/launch-initial-deposits.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "131fdb019ffd43b9ab4d86eb59288c4952239390cc713adca7f8e508a1ab36b1",
+      "bytes": 4465,
+      "schema": "schemas/launch_initial_deposits.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "launch_threshold_replay": {
+      "path": "forensics/results/launch-threshold-replay.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "2926c2f0f419480c4e77539a938f128f6846006667637827c1c15ce394feb5c5",
+      "bytes": 56242,
+      "schema": "schemas/launch_threshold_replay.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "launch_verified_replay": {
+      "path": "forensics/results/launch-verified-replay.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "a270c6f88a9311237169aa2cf27b1423f2da7caaabd1e2b2df47e7fb06e9510e",
+      "bytes": 15541,
+      "schema": "schemas/launch_verified_replay.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "pons_launch_cadence_24h": {
+      "path": "forensics/results/pons-v2-launch-cadence-24h.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "645c7a3f339be823f66438b860ab0fbfba1144c0c37208e9345041d62ec48b74",
+      "bytes": 3430,
+      "schema": "schemas/pons_launch_cadence.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "pons_birth_cadence_24h": {
+      "path": "forensics/results/pons-birth-cadence-24h.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "aff1efc7b48c659804161556dd28c53794893da8b52ffa4dc8ce3cb045785c36",
+      "bytes": 43277,
+      "schema": "schemas/pons_birth_cadence.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "threshold_matrix_24h_json": {
+      "path": "forensics/results/threshold-matrix-24h-no-floor-30m.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "8eea464c401bb7adee2bf6ff557b1d5cb1b04e516af2d6f946950f0b81ec3528",
+      "bytes": 38100,
+      "schema": "schemas/threshold_matrix_no_floor.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "threshold_matrix_24h_csv": {
+      "path": "forensics/results/threshold-matrix-24h-no-floor-30m.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "1dae8b09dac88a5593abe446a990cdac71049adee19caa8a0c5ed4a7cc671119",
+      "bytes": 5538,
+      "csv_columns": 10,
+      "csv_rows": 160,
+      "status": "ok"
+    },
+    "threshold_3_300_events": {
+      "path": "forensics/results/threshold-3-300-no-floor-events.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "4877a7e37992a195311b583aefca455b83390b241c8f23d381d7ef9cb1633793",
+      "bytes": 33705,
+      "schema": "schemas/threshold_3_300_events.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "threshold_matrix_birth_deposit_sensitivity": {
+      "path": "forensics/results/threshold-matrix-24h-birth-deposit-sensitivity.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "31c75d9767fc6e25e62efd20a8ba706e8a4c0171c15f7ce406f2b235a496dd4e",
+      "bytes": 1422,
+      "csv_columns": 4,
+      "csv_rows": 80,
+      "status": "ok"
+    },
+    "v4_all_fee_zero_hook_bursts_24h": {
+      "path": "forensics/results/v4-all-fee-zero-hook-bursts-24h.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "9b411c3a1f510523c4a943a8130e4d77e5c13faae8d821ce2e8a3e3083a1bbc5",
+      "bytes": 96192,
+      "csv_columns": 13,
+      "csv_rows": 148,
+      "status": "ok"
+    },
+    "v4_burst_low_fee_strict_summary_24h": {
+      "path": "forensics/results/v4-burst-low-fee-strict-summary-24h.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "e2407c1b8ebb5f0c56be7789680e1425d1ba267067f5bbca085e58db0f50f571",
+      "bytes": 36778,
+      "schema": "schemas/v4_burst_low_fee_strict_summary.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "v4_firehose_cash_envelope_24h": {
+      "path": "forensics/results/v4-firehose-cash-envelope-24h.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "e53048c3d15bfd04f826cda9a8ee24019c2191d5c669c80958fdaddb81399147",
+      "bytes": 32835,
+      "schema": "schemas/v4_firehose_cash_envelope.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "v4_lp_gas_receipts_24h": {
+      "path": "forensics/results/v4-lp-gas-receipts-24h.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "369bcf26d98d41ea9c370aeb885fb1717c8c2d4139098d845f6a284c9b6ddb64",
+      "bytes": 6704,
+      "schema": "schemas/v4_lp_gas_receipts.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "v4_pons_signal_screen_24h_json": {
+      "path": "forensics/results/v4-pons-signal-screen-24h.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "ac7b7a22a5350648481e4701b960a231dbcb811980e0446d31f9d9fa527df1d4",
+      "bytes": 199259,
+      "schema": "schemas/v4_pons_signal_screen.schema.json",
+      "schema_ok": true,
+      "status": "ok"
+    },
+    "v4_pons_signal_screen_24h_csv": {
+      "path": "forensics/results/v4-pons-signal-screen-24h.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "da38ea2d1f9e1e767a022407640d51f68c98f29f0e7590c8c0ba72a951f74dd7",
+      "bytes": 30247,
+      "csv_columns": 17,
+      "csv_rows": 97,
+      "status": "ok"
+    },
+    "v4_static_burst_safe_lp_targets_24h": {
+      "path": "forensics/results/v4-static-burst-safe-lp-targets-24h.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "cold_primary",
+      "required": true,
+      "exists": true,
+      "sha256": "5b3e3dddaeec9533fea264b81e53f28cbce6f14a7acf73844e4da548748a6c65",
+      "bytes": 31456,
+      "csv_columns": 12,
+      "csv_rows": 46,
+      "status": "ok"
+    },
+    "pons_arb_fee_hurdles_json": {
+      "path": "forensics/results/pons-arb-fee-hurdles.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "secondary_model",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "forensics/pons_arb_fee_math.py (secondary fee-hurdle model; optional if quarantined)"
+    },
+    "pons_arb_fee_hurdles_csv": {
+      "path": "forensics/results/pons-arb-fee-hurdles.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "secondary_model",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "forensics/pons_arb_fee_math.py"
+    },
+    "pons_two_fee_gap_proxy_24h": {
+      "path": "forensics/results/pons-two-fee-gap-proxy-24h.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "secondary_model",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "forensics/pons_two_fee_gap_proxy.py"
+    },
+    "nothingburger_pair_candidates_24h": {
+      "path": "forensics/results/nothingburger-historical-pair-candidates-24h.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "strategy_counterfactual",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "forensics/nothingburger_pair_candidates.py (author strategy counterfactual; optional if quarantined)"
+    },
+    "nothingburger_counterfactual_matrix_24h": {
+      "path": "forensics/results/nothingburger-counterfactual-matrix-24h.csv",
+      "chain_scope": "robinhood_4663",
+      "tier": "strategy_counterfactual",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "forensics/nothingburger_counterfactual_replay.py"
+    },
+    "nothingburger_counterfactual_replay_24h": {
+      "path": "forensics/results/nothingburger-counterfactual-replay-24h.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "strategy_counterfactual",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "forensics/nothingburger_counterfactual_replay.py"
+    },
+    "nothingburger_historical_x_eth_shocks_24h": {
+      "path": "forensics/results/nothingburger-historical-x-eth-shocks-24h.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "strategy_counterfactual",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "forensics/pons_x_eth_shock_paths.py"
+    },
+    "kingmaker_frozen": {
+      "path": "forensics/kingmaker/frozen/2026-10-13.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "external_branch",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "Branch kingmaker-test (commits 5311e50 and 9838e55); not present in main checkout"
+    },
+    "xgasdev_swaps": {
+      "path": "forensics/xgasdev_swaps.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "external_branch",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "Local scratchpad cited in record/40-onchain-xgasdev.md; not committed on main"
+    },
+    "cluster_pools": {
+      "path": "forensics/cluster_pools.json",
+      "chain_scope": "robinhood_4663",
+      "tier": "external_branch",
+      "required": false,
+      "exists": false,
+      "status": "skipped_optional",
+      "note": "Local scratchpad cited in record/50-cluster.md; not committed on main"
+    }
+  },
+  "computed_metrics": {
+    "r40.xgas.pools_classified": {
+      "ok": true,
+      "got": {
+        "total_pools": 59,
+        "zero_liq_pools": 43,
+        "fee_70_to_99_pools": 7,
+        "fee_gt_1pct_pools": 55,
+        "fee_ge_5pct_pools": 41
+      },
+      "want": {
+        "total_pools": 59,
+        "zero_liq_pools": 43,
+        "fee_70_to_99_pools": 7,
+        "fee_gt_1pct_pools": 55,
+        "fee_ge_5pct_pools": 41
+      }
+    },
+    "r90.gas_medians": {
+      "ok": true,
+      "got": {
+        "add_eth": 9.176263e-06,
+        "remove_eth": 4.625672e-06,
+        "sum_eth": 1.3801935e-05
+      },
+      "want": {
+        "add_eth": 9.176e-06,
+        "remove_eth": 4.626e-06,
+        "sum_eth": 1.3802e-05
+      }
+    },
+    "pf.summary": {
+      "ok": true,
+      "chain_scope": "solana_pumpfun_calibration",
+      "got": {
+        "n": 201,
+        "zero_liq_gte1": 199,
+        "zero_liq_pct": 99.0,
+        "burst10m_gte2": 125,
+        "burst10m_pct": 62.19
+      },
+      "want": {
+        "n": 201,
+        "zero_liq_gte1": 199,
+        "zero_liq_pct": 99.0,
+        "burst10m_gte2": 125,
+        "burst10m_pct": 62.19
+      }
+    }
+  },
+  "crosswalks": {
+    "residents_vs_infrastructure_allowlist": {
+      "ok": true,
+      "overlap": []
+    },
+    "xgas_residents_present_in_xgas_pools": {
+      "ok": true,
+      "membership": {
+        "3e6b": true,
+        "7a62": true,
+        "62a4": true,
+        "0578": true,
+        "7af2": true
+      },
+      "addresses": {
+        "3e6b": "0x3e6bc0ec610a0241e2c63362798885a7d387c99a",
+        "7a62": "0x7a62a31aa78c330a74d93b25ac7d376139fa4999",
+        "62a4": "0x62a4ec1fa3f770a13b425b48e0e31e4a5e98bf0c",
+        "0578": "0x05783022615f76de7e887aed81307ae39206aa95",
+        "7af2": "0x7af2fda13652abb00e02d1bc655fb3884498ac30"
+      }
+    },
+    "xgas_residents_vs_frozen_rigs": {
+      "status": "skipped_external_branch",
+      "note": "kingmaker-test frozen/2026-10-13.json not in main checkout"
+    },
+    "pons_hook_not_in_rigs": {
+      "status": "skipped_external_branch",
+      "note": "kingmaker-test frozen/2026-10-13.json not in main checkout"
+    }
+  },
+  "rpc": {},
+  "counts": {
+    "verified": 26,
+    "failed": 0,
+    "skipped_optional": 12,
+    "skipped_missing": 0
+  },
+  "ok": true
+}
