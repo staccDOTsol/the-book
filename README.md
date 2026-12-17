@@ -1,3 +1,9 @@
+<a href="https://fullstacc.fun"><img src="https://fullstacc.fun/hero.svg" alt="FullStacc Radio — Night Shift 24/7. Listen live." width="100%"></a>
+
+▶ **[Listen live — FullStacc Radio 24/7](https://fullstacc.fun)** · [Embed the player](https://fullstacc.fun/embed) · [Stream URL](https://fullstacc.fun/stream)
+
+---
+
 # The Book — forensic record of launchpad bot structure
 
 An evidentiary record of how newly launched tokens are worked by an industrialized bot operation, built from public on-chain data. Every claim below links to a file with addresses, transactions or data that a third party can re-derive from public RPC.
